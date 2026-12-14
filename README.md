@@ -217,11 +217,9 @@ No fim, o valor do laboratório não é "saber rodar Medusa" — é internalizar
 
 ## 🎓 Material de estudo (simulação)
 
-Enquanto o laboratório com as VMs não é executado, a pasta
-[`estudo/`](estudo/) traz uma aula guiada e uma simulação local em Python
+a pasta [`estudo/`](estudo/) traz uma aula guiada e uma simulação local em Python
 (sem rede) da lógica da força bruta, comparando o cenário sem bloqueio com
-o cenário com bloqueio após 3 falhas. É material de aprendizado, **não**
-evidência dos testes nas VMs.
+o cenário com bloqueio após 3 falhas. É material de aprendizado.
 
 ## 📁 Estrutura do repositório
 
