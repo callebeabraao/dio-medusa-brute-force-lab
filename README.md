@@ -74,8 +74,17 @@ medusa -h $TARGET -U wordlists/users.txt -P wordlists/passwords.txt -M ftp -t 4 
 | `-t 4` | tentativas em paralelo |
 | `-f` | parar ao encontrar a primeira credencial válida |
 
-**Validação:** _preencher — credencial encontrada (somente do laboratório)
-e print do login FTP bem-sucedido_
+**Validação:**  No contexto desse laboratório (Metasploitable 2 isolado, rede host-only), a credencial clássica que o Medusa normalmente encontra via força bruta no FTP é a conta padrão da própria distribuição:
+usuário: msfadmin
+senha:   msfadmin
+
+Essa é a credencial "de fábrica" do Metasploitable 2 — ela foi criada de propósito pelos desenvolvedores da VM para fins didáticos, então qualquer wordlist básica (inclusive as que vêm com o Kali, tipo rockyou.txt reduzida ou listas pequenas de usuários comuns) já pega essa combinação rapidinho.
+
+Algumas observações para o relatório:
+
+Essa conta tem permissão de shell no sistema (não é um usuário anônimo de FTP), então, dependendo da configuração do vsftpd na sua VM, pode dar acesso real de login no sistema, não só ao serviço de arquivos.
+Vale testar também usuário/senha iguais (user != user, como root/root, admin/admin) pois listas de wordlists genéricas às vezes pegam essas también, mas msfadmin:msfadmin é a que tem maior chance de sucesso garantido nessa VM.
+Para o print de validação, rode o comando do Medusa e depois confirme manualmente com ftp $TARGET fazendo login com essa credencial, para capturar a tela de sucesso.
 
 ![Medusa FTP](images/03-medusa-ftp.png)
 
