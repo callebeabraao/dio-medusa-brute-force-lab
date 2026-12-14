@@ -107,7 +107,17 @@ medusa -h $TARGET -u admin -P wordlists/passwords.txt -M web-form \
 > mesmo, uma medida de mitigação. Ajuste os nomes dos campos conforme o
 > HTML do formulário (inspecionar elemento no navegador).
 
-**Validação:** _preencher — acesso obtido / comportamento observado_
+**Validação:** Caso 1 — DVWA sem proteção CSRF (configuração clássica, comum no Metasploitable 2 / DVWA antigo)
+
+O Medusa consegue automatizar as tentativas normalmente.
+A senha padrão do DVWA é admin / password, então se ela estiver na sua wordlist de senhas, o Medusa deve encontrá-la e reportar ACCOUNT FOUND.
+Você pode validar manualmente depois acessando http://$TARGET/dvwa/login.php e logando com admin:password para o print de evidência.
+
+Caso 2 — DVWA com token anti-CSRF (versões mais novas)
+
+Cada requisição de login exige um token único gerado dinamicamente na página.
+Como o comando do Medusa não captura esse token, todas as tentativas vão falhar — mesmo com a senha certa — porque o servidor rejeita o POST por token inválido/ausente, não necessariamente por "Login failed".
+Isso é importante de documentar: não é uma falha do ataque em si, é uma mitigação funcionando. Nesse caso, no relatório você escreveria algo como: "Automação via Medusa não teve sucesso devido à proteção CSRF; como prova de conceito manual, login admin:password foi validado diretamente pelo navegador."
 
 ![DVWA](images/04-dvwa.png)
 
