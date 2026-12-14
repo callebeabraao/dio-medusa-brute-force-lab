@@ -39,7 +39,11 @@ export TARGET=192.168.56.101   # <-- IP do Metasploitable 2
 nmap -sV -p 21,80,139,445 $TARGET
 ```
 
-**Resultado obtido:** _preencher — quais portas/serviços responderam_
+**Resultado obtido:** Pontos a destacar no preenchimento do relatório:
+
+21/FTP — vsftpd 2.3.4 é a versão famosa com backdoor (CVE-2011-2523). Vale anotar isso como achado.
+80/HTTP — Apache 2.2.8, geralmente hospedando o DVWA e outras apps vulneráveis.
+139 e 445/SMB — Samba 3.x, versão com vulnerabilidades conhecidas (ex: usermap_script).
 
 ![Scan Nmap](images/02-nmap.png)
 
