@@ -1,0 +1,34 @@
+SAIDA DA SIMULACAO LOCAL (gerada por estudo/simulacao_local.py)
+Isto NAO e evidencia dos testes nas VMs: e material de estudo.
+
+
+=== Forca bruta SEM bloqueio ===
+[01] admin:123456 -> falha
+[02] admin:letmein -> falha
+[03] admin:qwerty -> falha
+[04] admin:admin -> falha
+[05] admin:password -> SUCESSO
+--> Credencial encontrada: admin:password em 5 tentativas
+
+=== Forca bruta COM bloqueio apos 3 falhas ===
+[01] admin:123456 -> falha
+[02] admin:letmein -> falha
+[03] admin:qwerty -> falha
+[04] admin:admin -> falha
+[05] admin:password -> falha
+[06] admin:msfadmin -> falha
+[07] user:123456 -> falha
+[08] user:letmein -> falha
+[09] user:qwerty -> falha
+[10] user:admin -> falha
+[11] user:password -> falha
+[12] user:msfadmin -> falha
+[13] msfadmin:123456 -> falha
+[14] msfadmin:letmein -> falha
+[15] msfadmin:qwerty -> falha
+[16] msfadmin:admin -> falha
+[17] msfadmin:password -> falha
+[18] msfadmin:msfadmin -> falha
+--> Nenhuma credencial encontrada (a wordlist nao continha a senha, ou houve bloqueio)
+
+Licao: senha fraca + sem bloqueio = acesso. Bloqueio + senha forte = ataque inviavel.

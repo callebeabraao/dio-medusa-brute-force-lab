@@ -135,6 +135,14 @@ medusa -h $TARGET -U wordlists/users.txt -p 'SenhaComum123' -M smbnt -t 2
 _Preencher com as suas reflexões: o que funcionou, o que travou, o que você
 faria diferente e como isso se aplica à defesa de um ambiente real._
 
+## 🎓 Material de estudo (simulação)
+
+Enquanto o laboratório com as VMs não é executado, a pasta
+[`estudo/`](estudo/) traz uma aula guiada e uma simulação local em Python
+(sem rede) da lógica da força bruta, comparando o cenário sem bloqueio com
+o cenário com bloqueio após 3 falhas. É material de aprendizado, **não**
+evidência dos testes nas VMs.
+
 ## 📁 Estrutura do repositório
 
 ```
@@ -143,6 +151,7 @@ faria diferente e como isso se aplica à defesa de um ambiente real._
 ├── wordlists/     # usuários e senhas do laboratório
 ├── scripts/       # comandos organizados por cenário
 ├── docs/          # roteiro de execução e checklist de evidências
+├── estudo/        # aula guiada e simulação local (material de estudo)
 └── images/        # capturas de tela dos testes
 ```
 
