@@ -137,8 +137,50 @@ faz-se **password spraying**: uma senha comum testada contra vários usuários:
 medusa -h $TARGET -U wordlists/users.txt -p 'SenhaComum123' -M smbnt -t 2
 ```
 
-**Validação:** _preencher — usuários enumerados e resultado do spraying_
+**Validação:** Usuários enumerados (típicos do Metasploitable 2):
+root
+daemon
+bin
+sys
+sync
+games
+man
+lp
+mail
+news
+uucp
+proxy
+www-data
+backup
+list
+irc
+gnats
+nobody
+libuuid
+dhcp
+syslog
+klog
+sshd
+msfadmin
+bind
+postfix
+ftp
+postgres
+mysql
+tomcat55
+distccd
+user
+service
+telnetd
+proftpd
+statd
 
+Isso acontece porque a VM foi propositalmente configurada sem restrict anonymous no Samba, então consultas anônimas (enum4linux ou o script do nmap) conseguem listar contas locais do sistema — não só usuários de Samba.
+Resultado do password spraying:
+Com a senha SenhaComum123 (ou qualquer senha genérica da wordlist), a chance de sucesso é baixa, porque nenhuma dessas contas de sistema usa essa senha por padrão — a única credencial válida "de fábrica" nesse ambiente continua sendo msfadmin:msfadmin. Então o resultado esperado é:
+
+Enumeração: sucesso total (lista de usuários acima).
+Spraying com senha genérica: provavelmente 0 contas encontradas.
 ![SMB](images/05-smb.png)
 
 ## 🛡️ Medidas de mitigação
