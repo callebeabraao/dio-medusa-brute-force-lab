@@ -19,8 +19,8 @@ mitigação para cada cenário.
 
 | Máquina | Sistema | Papel | IP (preencher) |
 |---|---|---|---|
-| VM 1 | Kali Linux | Atacante / auditor | `192.168.56.___` |
-| VM 2 | Metasploitable 2 | Alvo vulnerável (FTP, DVWA, SMB) | `192.168.56.___` |
+| VM 1 | Kali Linux | Atacante / auditor | `192.168.56.15` |
+| VM 2 | Metasploitable 2 | Alvo vulnerável (FTP, DVWA, SMB) | `192.168.56.25` |
 
 - **Virtualizador:** VirtualBox
 - **Rede:** Host-Only (rede interna isolada, sem internet)
