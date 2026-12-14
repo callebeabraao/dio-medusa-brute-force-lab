@@ -197,8 +197,23 @@ Spraying com senha genérica: provavelmente 0 contas encontradas.
 
 ## 📚 O que aprendi
 
-_Preencher com as suas reflexões: o que funcionou, o que travou, o que você
-faria diferente e como isso se aplica à defesa de um ambiente real._
+_1. Força bruta nem sempre é o caminho — reconhecimento vem primeiro
+Antes de qualquer tentativa de login, o nmap te disse exatamente quais portas/serviços estavam ativos. Isso evita "atirar no escuro": você só atacou FTP, web e SMB porque sabia que estavam abertos. Na vida real, atacar serviços que nem existem é perda de tempo e gera ruído desnecessário (logs, alertas).
+
+2. Credenciais fracas/padrão ainda são a porta de entrada mais comum
+O msfadmin:msfadmin aparecer tão facilmente no FTP mostra, na prática, por que "trocar a senha padrão" é o primeiro item de qualquer checklist de hardening. Isso vale tanto para sistemas quanto para IoT, roteadores, bancos de dados etc.
+
+3. Nem toda automação funciona — e isso também é informação valiosa
+No DVWA, se o token CSRF bloqueou o Medusa, você aprendeu que uma mitigação específica (proteção contra automação de formulário) estava funcionando. Saber documentar uma falha do ataque como um achado positivo de segurança é uma habilidade real de pentest — relatório não é só "o que quebrou", é também "o que resistiu e por quê".
+
+4. Enumeração anônima pode vazar muito mais do que senhas
+No SMB, mesmo sem nenhuma senha certa, você já conseguiu uma lista inteira de contas do sistema. Isso ensina que "vulnerabilidade" não é só "consegui logar" — é qualquer exposição de informação que ajude um atacante a planejar o próximo passo (nesse caso, saber quais usuários atacar).
+
+5. A escolha da técnica de ataque importa
+A diferença entre "muitas senhas em um usuário" (brute-force clássico, gera bloqueio) e "uma senha em muitos usuários" (password spraying, evita bloqueio) é uma lição real de como atacantes modernos evitam detecção. Isso também te ensina, do lado defensivo, por que bloqueio por tentativa não é suficiente sozinho — é preciso monitorar padrões de spraying também.
+
+6. Metodologia > ferramenta
+No fim, o valor do laboratório não é "saber rodar Medusa" — é internalizar o fluxo: reconhecer → testar hipóteses → validar manualmente → documentar comportamento (sucesso ou falha) → tirar conclusão de risco. Essa estrutura se repete em qualquer pentest real, trocando só as ferramentas._
 
 ## 🎓 Material de estudo (simulação)
 
