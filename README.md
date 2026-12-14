@@ -1,0 +1,154 @@
+# 🔐 Laboratório de Força Bruta com Kali Linux e Medusa
+
+> Projeto prático da DIO — simulação de ataques de força bruta em ambiente
+> **controlado e isolado**, para fins de estudo e auditoria de segurança.
+
+⚠️ **Aviso ético:** todos os testes foram / serão executados apenas nas
+máquinas virtuais do próprio laboratório (Kali Linux + Metasploitable 2),
+em rede host-only, sem acesso à internet e sem qualquer sistema de terceiros.
+Testar força bruta contra sistemas sem autorização é ilegal.
+
+## 🎯 Objetivo
+
+Compreender, na prática, como ataques de força bruta funcionam em três
+serviços diferentes — **FTP**, **formulário web (DVWA)** e **SMB** —,
+utilizando o Kali Linux e a ferramenta **Medusa**, e propor medidas de
+mitigação para cada cenário.
+
+## 🧪 Ambiente do laboratório
+
+| Máquina | Sistema | Papel | IP (preencher) |
+|---|---|---|---|
+| VM 1 | Kali Linux | Atacante / auditor | `192.168.56.___` |
+| VM 2 | Metasploitable 2 | Alvo vulnerável (FTP, DVWA, SMB) | `192.168.56.___` |
+
+- **Virtualizador:** VirtualBox
+- **Rede:** Host-Only (rede interna isolada, sem internet)
+- **Ferramentas:** Medusa, Nmap, enum4linux (opcional), navegador (DVWA)
+
+![Topologia do laboratório](images/01-topologia.png)
+<!-- Substituir pelo print das duas VMs / configuração de rede -->
+
+## 🔎 Etapa 0 — Reconhecimento
+
+Antes de qualquer tentativa de login, identificar quais serviços estão
+abertos no alvo:
+
+```bash
+export TARGET=192.168.56.101   # <-- IP do Metasploitable 2
+nmap -sV -p 21,80,139,445 $TARGET
+```
+
+**Resultado obtido:** _preencher — quais portas/serviços responderam_
+
+![Scan Nmap](images/02-nmap.png)
+
+## 📂 Wordlists utilizadas
+
+Wordlists pequenas e criadas para o laboratório, em [`wordlists/`](wordlists/):
+
+- `users.txt` — usuários prováveis do ambiente de teste
+- `passwords.txt` — senhas fracas/comuns de laboratório
+
+> Em um cenário real, wordlists maiores (ex.: rockyou) aumentam a chance de
+> sucesso — e é exatamente por isso que senhas fracas e reutilizadas são um risco.
+
+## 1️⃣ Cenário FTP — força bruta clássica
+
+O FTP (porta 21) do Metasploitable 2 aceita autenticação simples, sem
+bloqueio por tentativas. O Medusa testa combinações de usuário/senha:
+
+```bash
+medusa -h $TARGET -U wordlists/users.txt -P wordlists/passwords.txt -M ftp -t 4 -f
+```
+
+| Flag | Significado |
+|---|---|
+| `-h` | host alvo |
+| `-U` / `-P` | arquivo de usuários / arquivo de senhas |
+| `-M ftp` | módulo do serviço |
+| `-t 4` | tentativas em paralelo |
+| `-f` | parar ao encontrar a primeira credencial válida |
+
+**Validação:** _preencher — credencial encontrada (somente do laboratório)
+e print do login FTP bem-sucedido_
+
+![Medusa FTP](images/03-medusa-ftp.png)
+
+## 2️⃣ Cenário Web — formulário do DVWA
+
+O DVWA (Damn Vulnerable Web Application), acessível em `http://$TARGET/dvwa`,
+simula uma aplicação web vulnerável. A ideia é automatizar tentativas no
+formulário de login com o módulo `web-form` do Medusa:
+
+```bash
+medusa -h $TARGET -u admin -P wordlists/passwords.txt -M web-form \
+  -m FORM:"dvwa/login.php" \
+  -m DENY-SIGNAL:"Login failed" \
+  -m FORM-DATA:"post?username=&password=&Login=Login"
+```
+
+> **Observação importante (preencher com a sua experiência):** versões mais
+> novas do DVWA usam token anti-CSRF no login, o que pode bloquear a
+> automação simples. Se isso acontecer, documente aqui — o token é, ele
+> mesmo, uma medida de mitigação. Ajuste os nomes dos campos conforme o
+> HTML do formulário (inspecionar elemento no navegador).
+
+**Validação:** _preencher — acesso obtido / comportamento observado_
+
+![DVWA](images/04-dvwa.png)
+
+## 3️⃣ Cenário SMB — enumeração + password spraying
+
+No SMB (portas 139/445), primeiro enumeram-se usuários e compartilhamentos:
+
+```bash
+nmap --script smb-enum-users,smb-enum-shares -p 445 $TARGET
+# alternativa: enum4linux -U $TARGET
+```
+
+Depois, em vez de muitas senhas para um usuário (que geraria bloqueio),
+faz-se **password spraying**: uma senha comum testada contra vários usuários:
+
+```bash
+medusa -h $TARGET -U wordlists/users.txt -p 'SenhaComum123' -M smbnt -t 2
+```
+
+**Validação:** _preencher — usuários enumerados e resultado do spraying_
+
+![SMB](images/05-smb.png)
+
+## 🛡️ Medidas de mitigação
+
+| Risco observado | Mitigação |
+|---|---|
+| Senhas fracas/padrão | Política de senhas fortes, troca de credenciais padrão, MFA |
+| Sem bloqueio por tentativas | Lockout / atraso progressivo, rate limiting, fail2ban |
+| FTP em texto claro | Migrar para SFTP/FTPS, desativar FTP se não for necessário |
+| Login web sem proteção | CAPTCHA, token anti-CSRF, MFA, monitoramento de tentativas |
+| SMB antigo exposto | Desativar SMBv1, restringir por firewall, senhas fortes, MFA |
+| Enumeração de usuários | Restringir sessões nulas/anônimas, revisar permissões |
+| Falta de visibilidade | Logs centralizados e alertas para múltiplas falhas de login |
+
+## 📚 O que aprendi
+
+_Preencher com as suas reflexões: o que funcionou, o que travou, o que você
+faria diferente e como isso se aplica à defesa de um ambiente real._
+
+## 📁 Estrutura do repositório
+
+```
+.
+├── README.md
+├── wordlists/     # usuários e senhas do laboratório
+├── scripts/       # comandos organizados por cenário
+├── docs/          # roteiro de execução e checklist de evidências
+└── images/        # capturas de tela dos testes
+```
+
+## 🔗 Referências
+
+- Kali Linux — https://www.kali.org
+- Medusa — https://github.com/jmk-foofus/medusa
+- DVWA — https://github.com/digininja/DVWA
+- Nmap — https://nmap.org
